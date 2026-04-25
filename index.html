@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="O-CREPE — Menu digital du restaurant street food premium. Découvrez nos crêpes, waffers, cocktails, jus et plus encore." />
+  <meta name="theme-color" content="#111111" />
+  <title>O-CREPE | Menu Digital</title>
+
+  <!-- ═══════════════════════════════════════════
+       Google Fonts — Poppins
+  ═══════════════════════════════════════════ -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- ═══════════════════════════════════════════
+       CSS — All styles
+  ═══════════════════════════════════════════ -->
+  <style>
+    /* ── Reset & Base ─────────────────────────── */
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 160px;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #111111;
+      color: #FFFFFF;
+      font-weight: 400;
+      line-height: 1.6;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* ── Custom Scrollbar ─────────────────────── */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #1a1a1a;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #F5A623;
+      border-radius: 3px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #e69510;
+    }
+
+    /* Firefox scrollbar */
+    * {
+      scrollbar-width: thin;
+      scrollbar-color: #F5A623 #1a1a1a;
+    }
+
+    /* ── Header ────────────────────────────────── */
+    .header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 110;
+      background: #111111;
+      padding: 20px 20px 15px;
+      text-align: center;
+      border-bottom: 2px solid #F5A623;
+    }
+
+    .header__logo {
+      font-size: 1.8rem;
+      font-weight: 700;
+      letter-spacing: 6px;
+      text-transform: uppercase;
+      color: #FFFFFF;
+    }
+
+    .header__logo span {
+      color: #F5A623;
+    }
+
+    .header__subtitle {
+      font-size: 0.75rem;
+      font-weight: 300;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: #AAAAAA;
+      margin-top: 2px;
+    }
+
+    /* ── Navigation Tabs ──────────────────────── */
+    .nav {
+      position: fixed;
+      top: 95px;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      background: #111111;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+      padding: 12px 16px;
+      overflow-x: auto;
+      white-space: nowrap;
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+    }
+
+    .nav::-webkit-scrollbar {
+      display: none;
+    }
+
+    .nav__inner {
+      display: inline-flex;
+      gap: 8px;
+      min-width: 100%;
+    }
+
+    .nav__tab {
+      display: inline-block;
+      padding: 8px 18px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+      color: #AAAAAA;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 50px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      white-space: nowrap;
+      text-decoration: none;
+      user-select: none;
+    }
+
+    .nav__tab:hover {
+      color: #FFFFFF;
+      background: rgba(245, 166, 35, 0.15);
+      border-color: rgba(245, 166, 35, 0.3);
+    }
+
+    .nav__tab.active {
+      background: #F5A623;
+      color: #111111;
+      font-weight: 600;
+      border-color: #F5A623;
+    }
+
+    /* ── Search Bar ────────────────────────────── */
+    .search-wrapper {
+      padding: 0 16px;
+      margin-top: 185px;
+      margin-bottom: 30px;
+    }
+
+    .search {
+      position: relative;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .search__icon {
+      position: absolute;
+      left: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 18px;
+      height: 18px;
+      opacity: 0.5;
+      pointer-events: none;
+    }
+
+    .search__input {
+      width: 100%;
+      padding: 14px 16px 14px 46px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 400;
+      color: #FFFFFF;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      outline: none;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      transition: all 0.3s ease;
+    }
+
+    .search__input::placeholder {
+      color: #666666;
+      font-weight: 300;
+    }
+
+    .search__input:focus {
+      border-color: rgba(245, 166, 35, 0.5);
+      background: rgba(255, 255, 255, 0.1);
+      box-shadow: 0 0 0 3px rgba(245, 166, 35, 0.1);
+    }
+
+    .search__clear {
+      position: absolute;
+      right: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 22px;
+      height: 22px;
+      background: rgba(255, 255, 255, 0.1);
+      border: none;
+      border-radius: 50%;
+      color: #AAAAAA;
+      font-size: 0.75rem;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s ease;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .search__clear:hover {
+      background: rgba(245, 166, 35, 0.3);
+      color: #FFFFFF;
+    }
+
+    .search__clear.visible {
+      display: flex;
+    }
+
+    /* ── Main Content ──────────────────────────── */
+    .main {
+      padding: 20px 16px 60px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    /* ── Category Section ──────────────────────── */
+    .category {
+      margin-bottom: 40px;
+    }
+
+    .category__title {
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding-left: 16px;
+      margin-bottom: 18px;
+      border-left: 3px solid #F5A623;
+      color: #FFFFFF;
+    }
+
+    .category__title span {
+      color: #F5A623;
+      font-size: 0.8rem;
+      font-weight: 400;
+      letter-spacing: 0;
+      text-transform: none;
+      margin-left: 8px;
+    }
+
+    /* ── Cards Grid ────────────────────────────── */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 600px) {
+      .cards-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+    }
+
+    /* ── Menu Card ─────────────────────────────── */
+    .card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 18px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      transition: all 0.3s ease;
+      opacity: 0;
+      transform: translateY(20px);
+    }
+
+    .card.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .card:hover {
+      background: rgba(255, 255, 255, 0.11);
+      border-color: rgba(245, 166, 35, 0.25);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+    }
+
+    .card.visible:hover {
+      transform: translateY(-2px);
+    }
+
+    .card__name {
+      font-size: 0.88rem;
+      font-weight: 400;
+      color: #FFFFFF;
+      flex: 1;
+      padding-right: 12px;
+      line-height: 1.4;
+    }
+
+    .card__price {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #F5A623;
+      white-space: nowrap;
+      letter-spacing: 0.5px;
+    }
+
+    /* ── No Results ────────────────────────────── */
+    .no-results {
+      text-align: center;
+      padding: 60px 20px;
+      color: #666666;
+      display: none;
+    }
+
+    .no-results__icon {
+      font-size: 3rem;
+      margin-bottom: 16px;
+      opacity: 0.4;
+    }
+
+    .no-results__text {
+      font-size: 1rem;
+      font-weight: 300;
+      color: #AAAAAA;
+    }
+
+    .no-results__query {
+      color: #F5A623;
+      font-weight: 500;
+    }
+
+    .no-results.visible {
+      display: block;
+    }
+
+    /* ── Footer ────────────────────────────────── */
+    .footer {
+      text-align: center;
+      padding: 30px 20px 40px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .footer__text {
+      font-size: 0.72rem;
+      color: #555555;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .footer__text span {
+      color: #F5A623;
+    }
+
+    /* ── Fade-in animation ─────────────────────── */
+    .fade-section {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .fade-section.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── Responsive adjustments ────────────────── */
+    @media (max-width: 480px) {
+      .header__logo {
+        font-size: 1.4rem;
+        letter-spacing: 4px;
+      }
+
+      .header__subtitle {
+        font-size: 0.65rem;
+        letter-spacing: 3px;
+      }
+
+      .category__title {
+        font-size: 1.15rem;
+      }
+
+      .card {
+        padding: 14px 14px;
+      }
+
+      .card__name {
+        font-size: 0.82rem;
+      }
+
+      .card__price {
+        font-size: 0.88rem;
+      }
+    }
+
+    /* ── Ambient glow effect ───────────────────── */
+    body::before {
+      content: '';
+      position: fixed;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(
+        ellipse at 50% 0%,
+        rgba(245, 166, 35, 0.04) 0%,
+        transparent 50%
+      );
+      pointer-events: none;
+      z-index: -1;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ═══════════════════════════════════════════
+       Header — Logo & Subtitle
+  ═══════════════════════════════════════════ -->
+  <header class="header" id="header">
+    <h1 class="header__logo">O<span>-</span>CREPE</h1>
+    <p class="header__subtitle">Menu Digital</p>
+  </header>
+
+  <!-- ═══════════════════════════════════════════
+       Navigation — Scrollable Tabs
+  ═══════════════════════════════════════════ -->
+  <nav class="nav" id="nav">
+    <div class="nav__inner" id="navInner">
+      <!-- Tabs generated by JS -->
+    </div>
+  </nav>
+
+  <!-- ═══════════════════════════════════════════
+       Search Bar
+  ═══════════════════════════════════════════ -->
+  <div class="search-wrapper">
+    <div class="search">
+      <!-- Search icon SVG -->
+      <svg class="search__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="11" cy="11" r="8"></circle>
+        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+      </svg>
+      <input
+        type="text"
+        class="search__input"
+        id="searchInput"
+        placeholder="Rechercher un item..."
+        autocomplete="off"
+      />
+      <button class="search__clear" id="searchClear" aria-label="Effacer la recherche">✕</button>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       Main Content — Menu Sections
+  ═══════════════════════════════════════════ -->
+  <main class="main" id="menuContainer">
+    <!-- Sections generated by JS -->
+  </main>
+
+  <!-- ═══════════════════════════════════════════
+       No Results Message
+  ═══════════════════════════════════════════ -->
+  <div class="no-results" id="noResults">
+    <div class="no-results__icon">🔍</div>
+    <p class="no-results__text">Aucun résultat pour « <span class="no-results__query" id="noResultsQuery"></span> »</p>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       Footer
+  ═══════════════════════════════════════════ -->
+  <footer class="footer">
+    <p class="footer__text">© 2025 <span>O-CREPE</span> — Tous droits réservés</p>
+  </footer>
+
+  <!-- ═══════════════════════════════════════════
+       JavaScript — Logic & Data
+  ═══════════════════════════════════════════ -->
+  <script>
+    // ── Menu Data ───────────────────────────────
+    const menuData = {
+      "WAFFERS": [
+        { "name": "Waffers with Nutella Oreo", "price": "19dh" },
+        { "name": "Waffers with Nutella Banane", "price": "19dh" },
+        { "name": "Waffers Mix Nutella Lotus", "price": "24dh" },
+        { "name": "Waffers Mix Nutella Bueno", "price": "25dh" },
+        { "name": "Waffers Pistache Lotus", "price": "29dh" },
+        { "name": "Waffers Banane Kunafah Pistache", "price": "30dh" },
+        { "name": "Waffers Ananas Kunafah Pistache", "price": "30dh" },
+        { "name": "Waffers Mix Kunafah Pistache Ananas Banane", "price": "35dh" }
+      ],
+      "CREPE SALÉ": [
+        { "name": "Crepe Fromage", "price": "15dh" },
+        { "name": "Crepe Dinde Fumée", "price": "22dh" },
+        { "name": "Crepe Viande Hachée", "price": "24dh" },
+        { "name": "Crepe Poulet", "price": "25dh" },
+        { "name": "Crepe Poulet Viande Hachée Charcutier Sauce Blanche", "price": "29dh" },
+        { "name": "Crepe Poulet Champignon", "price": "30dh" }
+      ],
+      "CREPES": [
+        { "name": "Crepe Nutella", "price": "10dh" },
+        { "name": "Crepe Nutella Banane", "price": "13dh" },
+        { "name": "Crepe Nutella Frais", "price": "13dh" },
+        { "name": "Crepe Nutella Kinder", "price": "15dh" },
+        { "name": "Crepe Nutella Milka", "price": "15dh" },
+        { "name": "Crepe Nutella Lotus", "price": "15dh" },
+        { "name": "Crepe Nutella Oreo", "price": "15dh" },
+        { "name": "Crepe Nutella Oreo Banane", "price": "17dh" },
+        { "name": "Crepe Nutella Oreo Frais", "price": "17dh" },
+        { "name": "Crepe Nutella Milka Oreo", "price": "19dh" },
+        { "name": "Crepe Bueno Fruit", "price": "20dh" },
+        { "name": "Crepe Nutella Kitkat", "price": "18dh" },
+        { "name": "Crepe Nutella Snikers", "price": "18dh" },
+        { "name": "Crepe Nutella Kinder Bueno", "price": "19dh" },
+        { "name": "Crepe Kunafa Citron", "price": "23dh" },
+        { "name": "Crepe Kunafa Lotus", "price": "23dh" },
+        { "name": "Crepe Kunafa Pistache", "price": "30dh" }
+      ],
+      "9ACHTOUTA": [
+        { "name": "9achtouta Nutella Oreo", "price": "20dh" },
+        { "name": "9achtouta Nutella Frais", "price": "20dh" },
+        { "name": "9achtouta Banane Nutella", "price": "20dh" },
+        { "name": "9achtouta Kunafah Nutella", "price": "25dh" },
+        { "name": "9achtouta Lotus", "price": "25dh" },
+        { "name": "9achtouta Kunafa Lotus", "price": "25dh" },
+        { "name": "9achtouta Citron", "price": "25dh" },
+        { "name": "9achtouta Bueno", "price": "25dh" },
+        { "name": "9achtouta Mix Nutella Lotus", "price": "25dh" },
+        { "name": "9achtouta Pistache Mangue", "price": "30dh" },
+        { "name": "9achtouta Pistache Kunafah", "price": "30dh" },
+        { "name": "9achtouta Pistache Ananas", "price": "30dh" },
+        { "name": "9achtouta Mangue Pistache Lotus Nutella Banane", "price": "35dh" },
+        { "name": "9achtouta Mangue Pistache Ananas Banane Nutella", "price": "35dh" },
+        { "name": "9achtouta Frais Ananas Mangue Kunafah", "price": "40dh" }
+      ],
+      "KUCHARI": [
+        { "name": "Kuchari Oreo Nutella", "price": "25dh" },
+        { "name": "Kuchari Frais Nutella", "price": "25dh" },
+        { "name": "Kuchari Lotus", "price": "25dh" },
+        { "name": "Kuchari Lotus Pistache", "price": "27dh" },
+        { "name": "Kuchari Bueno Pistache", "price": "30dh" },
+        { "name": "Kuchari Pistache", "price": "30dh" },
+        { "name": "Kuchari Mangue", "price": "30dh" },
+        { "name": "Kuchari Mangue Pistache", "price": "35dh" },
+        { "name": "Kuchari Frais Banane Mangue", "price": "40dh" }
+      ],
+      "CHEESECAKE": [
+        { "name": "Flan Vanille", "price": "15dh" },
+        { "name": "San Sebastian Cheesecake", "price": "30dh" }
+      ],
+      "BOX MINI PANKEK": [
+        { "name": "Box Banane Nutella", "price": "25dh" },
+        { "name": "Box Banane Frais Nutella", "price": "27dh" },
+        { "name": "Box Frais Nutella", "price": "30dh" },
+        { "name": "Box Mangue Nutella", "price": "30dh" },
+        { "name": "Box Pistache Frais Nutella", "price": "35dh" },
+        { "name": "Box Pistache Mangue Nutella", "price": "35dh" }
+      ],
+      "JUS": [
+        { "name": "Jus d'Orange", "price": "15dh" },
+        { "name": "Jus de Pomme", "price": "15dh" },
+        { "name": "Jus de Banane", "price": "17dh" },
+        { "name": "Jus Concombre", "price": "17dh" },
+        { "name": "Jus de Citron", "price": "19dh" },
+        { "name": "Jus d'Avocat", "price": "20dh" },
+        { "name": "Jus de Mangue", "price": "20dh" },
+        { "name": "Jus de Kiwi", "price": "20dh" },
+        { "name": "Jus Panache", "price": "20dh" },
+        { "name": "Jus Panache Fruits Secs", "price": "25dh" },
+        { "name": "Jus Avocat Fruits Secs", "price": "25dh" },
+        { "name": "Jus Ananas", "price": "27dh" }
+      ],
+      "COCKTAILS": [
+        { "name": "Virgin Mojito", "price": "22dh" },
+        { "name": "Pinacolada Mojito", "price": "22dh" },
+        { "name": "Mojito Framboise", "price": "24dh" },
+        { "name": "Mojito Blue Curaçao", "price": "24dh" },
+        { "name": "Burberry Mojito", "price": "24dh" },
+        { "name": "Mojito Energie", "price": "30dh" },
+        { "name": "Sunset", "price": "25dh" },
+        { "name": "Peace of Heart", "price": "28dh" },
+        { "name": "Burberry Crush", "price": "25dh" },
+        { "name": "Love Ego", "price": "28dh" },
+        { "name": "Divile Margarita", "price": "25dh" },
+        { "name": "Soda Blue Limon Pink", "price": "26dh" }
+      ],
+      "COFFEE": [
+        { "name": "Espresso", "price": "12dh" },
+        { "name": "Latte", "price": "14dh" },
+        { "name": "Café au Lait", "price": "14dh" },
+        { "name": "Café Crème", "price": "14dh" },
+        { "name": "Café Caramel", "price": "15dh" },
+        { "name": "Chocolat Chaud", "price": "15dh" },
+        { "name": "Cappuccino", "price": "17dh" },
+        { "name": "Ice Coffee", "price": "20dh" },
+        { "name": "Mint Coffee Latte", "price": "25dh" },
+        { "name": "Orange Coffee Spritz", "price": "28dh" },
+        { "name": "Blue Spanish Latte", "price": "28dh" },
+        { "name": "Lotus Latte", "price": "25dh" },
+        { "name": "Redbull Espresso", "price": "30dh" },
+        { "name": "Ice Coffee Matcha", "price": "35dh" }
+      ],
+      "MILKSHAKE": [
+        { "name": "Milkshake Vanille", "price": "25dh" },
+        { "name": "Milkshake Chocolat", "price": "28dh" },
+        { "name": "Milkshake Framboise", "price": "30dh" },
+        { "name": "Milkshake Blue Citron", "price": "28dh" },
+        { "name": "Milkshake Kinder", "price": "28dh" },
+        { "name": "Milkshake Oreo", "price": "30dh" },
+        { "name": "Milkshake Pistache", "price": "30dh" }
+      ],
+      "ICE TEA": [
+        { "name": "Ice Tea Kiwi", "price": "20dh" },
+        { "name": "Ice Tea Bonita", "price": "20dh" },
+        { "name": "Ice Tea Pêche", "price": "20dh" },
+        { "name": "Ice Tea Citron", "price": "20dh" }
+      ]
+    };
+
+    // ── DOM References ──────────────────────────
+    const navInner = document.getElementById('navInner');
+    const menuContainer = document.getElementById('menuContainer');
+    const searchInput = document.getElementById('searchInput');
+    const searchClear = document.getElementById('searchClear');
+    const noResults = document.getElementById('noResults');
+    const noResultsQuery = document.getElementById('noResultsQuery');
+
+    // ── Utility: slugify category name for IDs ──
+    function slugify(text) {
+      return text
+        .toLowerCase()
+        .replace(/\s+/g, '-')
+        .replace(/[^\w\-]/g, '');
+    }
+
+    // ── Build Navigation Tabs ───────────────────
+    function buildNav() {
+      const categories = Object.keys(menuData);
+      categories.forEach((category, index) => {
+        const tab = document.createElement('button');
+        tab.className = 'nav__tab' + (index === 0 ? ' active' : '');
+        tab.textContent = category;
+        tab.setAttribute('data-category', slugify(category));
+        tab.addEventListener('click', () => {
+          // Remove active from all tabs
+          document.querySelectorAll('.nav__tab').forEach(t => t.classList.remove('active'));
+          tab.classList.add('active');
+
+          // Scroll to section
+          const section = document.getElementById('section-' + slugify(category));
+          if (section) {
+            section.scrollIntoView({ behavior: 'smooth' });
+          }
+        });
+        navInner.appendChild(tab);
+      });
+    }
+
+    // ── Build Menu Sections ─────────────────────
+    function buildMenu() {
+      const categories = Object.keys(menuData);
+      categories.forEach(category => {
+        const section = document.createElement('section');
+        section.className = 'category fade-section';
+        section.id = 'section-' + slugify(category);
+
+        // Section title
+        const title = document.createElement('h2');
+        title.className = 'category__title';
+        title.innerHTML = category + '<span>' + menuData[category].length + ' items</span>';
+        section.appendChild(title);
+
+        // Cards grid
+        const grid = document.createElement('div');
+        grid.className = 'cards-grid';
+
+        menuData[category].forEach(item => {
+          const card = document.createElement('div');
+          card.className = 'card';
+          card.setAttribute('data-name', item.name.toLowerCase());
+
+          const name = document.createElement('span');
+          name.className = 'card__name';
+          name.textContent = item.name;
+
+          const price = document.createElement('span');
+          price.className = 'card__price';
+          price.textContent = item.price;
+
+          card.appendChild(name);
+          card.appendChild(price);
+          grid.appendChild(card);
+        });
+
+        section.appendChild(grid);
+        menuContainer.appendChild(section);
+      });
+    }
+
+    // ── IntersectionObserver: Fade-in on scroll ─
+    function initObserver() {
+      const observerOptions = {
+        root: null,
+        rootMargin: '0px 0px -40px 0px',
+        threshold: 0.1
+      };
+
+      // Observer for sections
+      const sectionObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+          }
+        });
+      }, observerOptions);
+
+      document.querySelectorAll('.fade-section').forEach(section => {
+        sectionObserver.observe(section);
+      });
+
+      // Observer for individual cards (staggered)
+      const cardObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry, index) => {
+          if (entry.isIntersecting) {
+            // Stagger the animation
+            const card = entry.target;
+            const siblings = Array.from(card.parentElement.children);
+            const cardIndex = siblings.indexOf(card);
+            setTimeout(() => {
+              card.classList.add('visible');
+            }, cardIndex * 50);
+            cardObserver.unobserve(card);
+          }
+        });
+      }, { root: null, rootMargin: '0px 0px -20px 0px', threshold: 0.05 });
+
+      document.querySelectorAll('.card').forEach(card => {
+        cardObserver.observe(card);
+      });
+    }
+
+    // ── Active tab on scroll ────────────────────
+    function initScrollSpy() {
+      const sections = document.querySelectorAll('.category');
+      const tabs = document.querySelectorAll('.nav__tab');
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const id = entry.target.id.replace('section-', '');
+            tabs.forEach(tab => {
+              tab.classList.toggle('active', tab.getAttribute('data-category') === id);
+              // Scroll the active tab into view in the nav bar
+              if (tab.classList.contains('active')) {
+                tab.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+              }
+            });
+          }
+        });
+      }, {
+        root: null,
+        rootMargin: '-150px 0px -60% 0px',
+        threshold: 0
+      });
+
+      sections.forEach(section => observer.observe(section));
+    }
+
+    // ── Search: Real-time filtering ─────────────
+    function initSearch() {
+      searchInput.addEventListener('input', (e) => {
+        const query = e.target.value.trim().toLowerCase();
+
+        // Toggle clear button
+        searchClear.classList.toggle('visible', query.length > 0);
+
+        if (query.length === 0) {
+          // Show everything
+          document.querySelectorAll('.category').forEach(s => s.style.display = '');
+          document.querySelectorAll('.card').forEach(c => {
+            c.style.display = '';
+          });
+          noResults.classList.remove('visible');
+          return;
+        }
+
+        let totalVisible = 0;
+
+        document.querySelectorAll('.category').forEach(section => {
+          const cards = section.querySelectorAll('.card');
+          let sectionVisible = 0;
+
+          cards.forEach(card => {
+            const name = card.getAttribute('data-name');
+            if (name.includes(query)) {
+              card.style.display = '';
+              sectionVisible++;
+            } else {
+              card.style.display = 'none';
+            }
+          });
+
+          section.style.display = sectionVisible > 0 ? '' : 'none';
+          totalVisible += sectionVisible;
+        });
+
+        // Show / hide no results
+        if (totalVisible === 0) {
+          noResultsQuery.textContent = e.target.value.trim();
+          noResults.classList.add('visible');
+        } else {
+          noResults.classList.remove('visible');
+        }
+      });
+
+      // Clear button
+      searchClear.addEventListener('click', () => {
+        searchInput.value = '';
+        searchInput.dispatchEvent(new Event('input'));
+        searchInput.focus();
+      });
+    }
+
+    // ── Initialize everything ───────────────────
+    document.addEventListener('DOMContentLoaded', () => {
+      buildNav();
+      buildMenu();
+      initObserver();
+      initScrollSpy();
+      initSearch();
+    });
+  </script>
+
+</body>
+</html>
