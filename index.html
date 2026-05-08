@@ -704,24 +704,6 @@
   <script>
     // ── Menu Data ───────────────────────────────
     const menuData = {
-      "WAFFLES": [
-        { "name": "Waffle Nutella Oreo", "price": "19dh" },
-        { "name": "Waffle Nutella Banane", "price": "19dh" },
-        { "name": "Waffle Mix Nutella Lotus", "price": "24dh" },
-        { "name": "Waffle Mix Nutella Bueno", "price": "25dh" },
-        { "name": "Waffle Pistache Lotus", "price": "29dh" },
-        { "name": "Waffle Banane Kunafa Pistache", "price": "30dh" },
-        { "name": "Waffle Ananas Kunafa Pistache", "price": "30dh" },
-        { "name": "Waffle Mix Kunafa Pistache Ananas Banane", "price": "35dh" }
-      ],
-      "CRÊPES SALÉES": [
-        { "name": "Crêpe Fromage", "price": "15dh" },
-        { "name": "Crêpe Dinde Fumée", "price": "22dh" },
-        { "name": "Crêpe Viande Hachée", "price": "24dh" },
-        { "name": "Crêpe Poulet", "price": "25dh" },
-        { "name": "Crêpe Poulet Viande Hachée Charcuterie Sauce Blanche", "price": "29dh" },
-        { "name": "Crêpe Poulet Champignons", "price": "30dh" }
-      ],
       "CRÊPES": [
         { "name": "Crêpe Nutella", "price": "10dh" },
         { "name": "Crêpe Nutella Banane", "price": "13dh" },
@@ -741,6 +723,14 @@
         { "name": "Crêpe Kunafa Lotus", "price": "23dh" },
         { "name": "Crêpe Kunafa Pistache", "price": "30dh" }
       ],
+      "CRÊPES SALÉES": [
+        { "name": "Crêpe Fromage", "price": "15dh" },
+        { "name": "Crêpe Dinde Fumée", "price": "22dh" },
+        { "name": "Crêpe Viande Hachée", "price": "24dh" },
+        { "name": "Crêpe Poulet", "price": "25dh" },
+        { "name": "Crêpe Poulet Viande Hachée Charcuterie Sauce Blanche", "price": "29dh" },
+        { "name": "Crêpe Poulet Champignons", "price": "30dh" }
+      ],
       "9ACHTOUTA": [
         { "name": "9achtouta Nutella Oreo", "price": "20dh" },
         { "name": "9achtouta Nutella Fraise", "price": "20dh" },
@@ -758,7 +748,7 @@
         { "name": "9achtouta Mangue Pistache Ananas Banane Nutella", "price": "35dh" },
         { "name": "9achtouta Fraise Ananas Mangue Kunafa", "price": "40dh" }
       ],
-      "KUCHARI": [
+      "كشري": [
         { "name": "Kuchari Oreo Nutella", "price": "25dh" },
         { "name": "Kuchari Lotus", "price": "25dh" },
         { "name": "Kuchari Lotus Pistache", "price": "25dh" },
@@ -767,6 +757,16 @@
         { "name": "Kuchari Mangue", "price": "30dh" },
         { "name": "Kuchari Pistache Lotus", "price": "30dh" },
         { "name": "Kuchari Mangue Pistache", "price": "35dh" }
+      ],
+      "WAFFLES": [
+        { "name": "Waffle Nutella Oreo", "price": "19dh" },
+        { "name": "Waffle Nutella Banane", "price": "19dh" },
+        { "name": "Waffle Mix Nutella Lotus", "price": "24dh" },
+        { "name": "Waffle Mix Nutella Bueno", "price": "25dh" },
+        { "name": "Waffle Pistache Lotus", "price": "29dh" },
+        { "name": "Waffle Banane Kunafa Pistache", "price": "30dh" },
+        { "name": "Waffle Ananas Kunafa Pistache", "price": "30dh" },
+        { "name": "Waffle Mix Kunafa Pistache Ananas Banane", "price": "35dh" }
       ],
       "CHEESECAKE": [
         { "name": "San Sebastian Cheesecake (sauce au choix)", "price": "35dh" }
@@ -894,7 +894,7 @@
         // Section title
         const title = document.createElement('h2');
         title.className = 'category__title';
-        title.innerHTML = category + '<span>' + menuData[category].length + ' items</span>';
+        title.innerHTML = '<bdi>' + category + '</bdi><span>' + menuData[category].length + ' items</span>';
         section.appendChild(title);
 
         // Cards grid
