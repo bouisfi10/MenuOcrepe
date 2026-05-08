@@ -388,6 +388,179 @@
       transform: translateY(0);
     }
 
+    /* ── Cakes Cans Special Banner ─────────────── */
+    .special-banner {
+      position: relative;
+      padding: 0 16px;
+      margin-bottom: 28px;
+      max-width: 500px; /* Smaller width for vertical image */
+      margin-left: auto;
+      margin-right: auto;
+      opacity: 0;
+      transform: translateY(24px);
+      animation: bannerFadeIn 0.8s ease 0.3s forwards;
+    }
+
+    @keyframes bannerFadeIn {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .special-banner__inner {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 2px solid rgba(245, 166, 35, 0.55);
+      box-shadow:
+        0 0 30px rgba(245, 166, 35, 0.18),
+        0 20px 50px rgba(0, 0, 0, 0.5);
+      cursor: pointer;
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+      background-color: #f7e6d2; /* Match the warm background of the image slightly if needed, or keep transparent */
+    }
+
+    .special-banner__inner:hover {
+      transform: translateY(-4px) scale(1.01);
+      box-shadow:
+        0 0 50px rgba(245, 166, 35, 0.32),
+        0 28px 60px rgba(0, 0, 0, 0.6);
+    }
+
+    .special-banner__img {
+      width: 100%;
+      display: block;
+      height: auto;
+      object-fit: cover;
+      border-radius: 18px;
+    }
+
+    /* Gradient overlay at top and bottom */
+    .special-banner__inner::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(to bottom,
+          rgba(17,17,17,0.18) 0%,
+          transparent 35%,
+          transparent 60%,
+          rgba(17,17,17,0.65) 100%);
+      border-radius: 18px;
+      z-index: 1;
+    }
+
+    /* Shimmer sweep animation */
+    .special-banner__inner::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(
+        105deg,
+        transparent 40%,
+        rgba(255, 255, 255, 0.08) 50%,
+        transparent 60%
+      );
+      animation: shimmer 3.5s ease-in-out 1s infinite;
+      z-index: 2;
+    }
+
+    @keyframes shimmer {
+      0%   { left: -100%; }
+      40%  { left: 120%; }
+      100% { left: 120%; }
+    }
+
+    .special-banner__label {
+      position: absolute;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 3;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(17, 17, 17, 0.75);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(245, 166, 35, 0.45);
+      border-radius: 50px;
+      padding: 7px 20px;
+      white-space: nowrap;
+    }
+
+    .special-banner__label-star {
+      font-size: 0.85rem;
+      animation: pulse 2s ease infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.6; transform: scale(0.85); }
+    }
+
+    .special-banner__label-text {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: #F5A623;
+    }
+
+    .special-banner__price-wrapper {
+      position: absolute;
+      top: -20px;
+      right: -10px;
+      z-index: 20;
+      width: 95px;
+      height: 95px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      filter: drop-shadow(0 6px 15px rgba(245, 166, 35, 0.6));
+      animation: floatBadge 3s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    .special-banner__price-star {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, #FFD700, #F5A623);
+      /* 12-point promo burst star */
+      clip-path: polygon(50% 0%, 61% 11%, 75% 6%, 79% 20%, 93% 25%, 88% 39%, 100% 50%, 88% 61%, 93% 75%, 79% 80%, 75% 94%, 61% 89%, 50% 100%, 39% 89%, 25% 94%, 21% 80%, 7% 75%, 12% 61%, 0% 50%, 12% 39%, 7% 25%, 21% 20%, 25% 6%, 39% 11%);
+      transform: rotate(15deg);
+    }
+
+    .special-banner__price-text {
+      position: relative;
+      z-index: 2;
+      color: #111;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transform: rotate(15deg);
+    }
+
+    .special-banner__price-text strong {
+      font-size: 1.6rem;
+      font-weight: 800;
+      line-height: 0.9;
+    }
+
+    .special-banner__price-text span {
+      font-size: 0.8rem;
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: 1px;
+    }
+
+    @keyframes floatBadge {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-8px) scale(1.05); }
+    }
+
     /* ── Responsive adjustments ────────────────── */
     @media (max-width: 480px) {
       .header__logo {
@@ -477,6 +650,33 @@
   </div>
 
   <!-- ═══════════════════════════════════════════
+       Special Banner — Cakes Cans
+  ═══════════════════════════════════════════ -->
+  <div class="special-banner" id="cakesBanner">
+    <!-- Star badge outside the inner container to float over the edges -->
+    <div class="special-banner__price-wrapper">
+      <div class="special-banner__price-star"></div>
+      <div class="special-banner__price-text">
+        <strong>35</strong>
+        <span>DH</span>
+      </div>
+    </div>
+    <div class="special-banner__inner">
+      <img
+        src="cakes-cans-hq.png"
+        alt="Cakes Cans O-CREPE — Gâteaux en canette aux saveurs originales"
+        class="special-banner__img"
+        id="cakesCansBannerImg"
+      />
+      <div class="special-banner__label">
+        <span class="special-banner__label-star">✦</span>
+        <span class="special-banner__label-text">Nouveauté Spéciale</span>
+        <span class="special-banner__label-star">✦</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
        Main Content — Menu Sections
   ═══════════════════════════════════════════ -->
   <main class="main" id="menuContainer">
@@ -504,81 +704,83 @@
   <script>
     // ── Menu Data ───────────────────────────────
     const menuData = {
-      "WAFFERS": [
-        { "name": "Waffers with Nutella Oreo", "price": "19dh" },
-        { "name": "Waffers with Nutella Banane", "price": "19dh" },
-        { "name": "Waffers Mix Nutella Lotus", "price": "24dh" },
-        { "name": "Waffers Mix Nutella Bueno", "price": "25dh" },
-        { "name": "Waffers Pistache Lotus", "price": "29dh" },
-        { "name": "Waffers Banane Kunafah Pistache", "price": "30dh" },
-        { "name": "Waffers Ananas Kunafah Pistache", "price": "30dh" },
-        { "name": "Waffers Mix Kunafah Pistache Ananas Banane", "price": "35dh" }
+      "WAFFLES": [
+        { "name": "Waffle Nutella Oreo", "price": "19dh" },
+        { "name": "Waffle Nutella Banane", "price": "19dh" },
+        { "name": "Waffle Mix Nutella Lotus", "price": "24dh" },
+        { "name": "Waffle Mix Nutella Bueno", "price": "25dh" },
+        { "name": "Waffle Pistache Lotus", "price": "29dh" },
+        { "name": "Waffle Banane Kunafa Pistache", "price": "30dh" },
+        { "name": "Waffle Ananas Kunafa Pistache", "price": "30dh" },
+        { "name": "Waffle Mix Kunafa Pistache Ananas Banane", "price": "35dh" }
       ],
-      "CREPE SALÉ": [
-        { "name": "Crepe Fromage", "price": "15dh" },
-        { "name": "Crepe Dinde Fumée", "price": "22dh" },
-        { "name": "Crepe Viande Hachée", "price": "24dh" },
-        { "name": "Crepe Poulet", "price": "25dh" },
-        { "name": "Crepe Poulet Viande Hachée Charcutier Sauce Blanche", "price": "29dh" },
-        { "name": "Crepe Poulet Champignon", "price": "30dh" }
+      "CRÊPES SALÉES": [
+        { "name": "Crêpe Fromage", "price": "15dh" },
+        { "name": "Crêpe Dinde Fumée", "price": "22dh" },
+        { "name": "Crêpe Viande Hachée", "price": "24dh" },
+        { "name": "Crêpe Poulet", "price": "25dh" },
+        { "name": "Crêpe Poulet Viande Hachée Charcuterie Sauce Blanche", "price": "29dh" },
+        { "name": "Crêpe Poulet Champignons", "price": "30dh" }
       ],
-      "CREPES": [
-        { "name": "Crepe Nutella", "price": "10dh" },
-        { "name": "Crepe Nutella Banane", "price": "13dh" },
-        { "name": "Crepe Nutella Frais", "price": "13dh" },
-        { "name": "Crepe Nutella Kinder", "price": "15dh" },
-        { "name": "Crepe Nutella Milka", "price": "15dh" },
-        { "name": "Crepe Nutella Lotus", "price": "15dh" },
-        { "name": "Crepe Nutella Oreo", "price": "15dh" },
-        { "name": "Crepe Nutella Oreo Banane", "price": "17dh" },
-        { "name": "Crepe Nutella Oreo Frais", "price": "17dh" },
-        { "name": "Crepe Nutella Milka Oreo", "price": "19dh" },
-        { "name": "Crepe Bueno Fruit", "price": "20dh" },
-        { "name": "Crepe Nutella Kitkat", "price": "18dh" },
-        { "name": "Crepe Nutella Snikers", "price": "18dh" },
-        { "name": "Crepe Nutella Kinder Bueno", "price": "19dh" },
-        { "name": "Crepe Kunafa Citron", "price": "23dh" },
-        { "name": "Crepe Kunafa Lotus", "price": "23dh" },
-        { "name": "Crepe Kunafa Pistache", "price": "30dh" }
+      "CRÊPES": [
+        { "name": "Crêpe Nutella", "price": "10dh" },
+        { "name": "Crêpe Nutella Banane", "price": "13dh" },
+        { "name": "Crêpe Nutella Fraise", "price": "13dh" },
+        { "name": "Crêpe Nutella Kinder", "price": "15dh" },
+        { "name": "Crêpe Nutella Milka", "price": "15dh" },
+        { "name": "Crêpe Nutella Lotus", "price": "15dh" },
+        { "name": "Crêpe Nutella Oreo", "price": "15dh" },
+        { "name": "Crêpe Nutella Oreo Banane", "price": "17dh" },
+        { "name": "Crêpe Nutella Oreo Fraise", "price": "17dh" },
+        { "name": "Crêpe Nutella Milka Oreo", "price": "19dh" },
+        { "name": "Crêpe Bueno Fruits", "price": "20dh" },
+        { "name": "Crêpe Nutella KitKat", "price": "18dh" },
+        { "name": "Crêpe Nutella Snickers", "price": "18dh" },
+        { "name": "Crêpe Nutella Kinder Bueno", "price": "19dh" },
+        { "name": "Crêpe Kunafa Citron", "price": "23dh" },
+        { "name": "Crêpe Kunafa Lotus", "price": "23dh" },
+        { "name": "Crêpe Kunafa Pistache", "price": "30dh" }
       ],
       "9ACHTOUTA": [
         { "name": "9achtouta Nutella Oreo", "price": "20dh" },
-        { "name": "9achtouta Nutella Frais", "price": "20dh" },
+        { "name": "9achtouta Nutella Fraise", "price": "20dh" },
         { "name": "9achtouta Banane Nutella", "price": "20dh" },
-        { "name": "9achtouta Kunafah Nutella", "price": "25dh" },
+        { "name": "9achtouta Kunafa Nutella", "price": "25dh" },
         { "name": "9achtouta Lotus", "price": "25dh" },
         { "name": "9achtouta Kunafa Lotus", "price": "25dh" },
         { "name": "9achtouta Citron", "price": "25dh" },
         { "name": "9achtouta Bueno", "price": "25dh" },
         { "name": "9achtouta Mix Nutella Lotus", "price": "25dh" },
         { "name": "9achtouta Pistache Mangue", "price": "30dh" },
-        { "name": "9achtouta Pistache Kunafah", "price": "30dh" },
+        { "name": "9achtouta Pistache Kunafa", "price": "30dh" },
         { "name": "9achtouta Pistache Ananas", "price": "30dh" },
         { "name": "9achtouta Mangue Pistache Lotus Nutella Banane", "price": "35dh" },
         { "name": "9achtouta Mangue Pistache Ananas Banane Nutella", "price": "35dh" },
-        { "name": "9achtouta Frais Ananas Mangue Kunafah", "price": "40dh" }
+        { "name": "9achtouta Fraise Ananas Mangue Kunafa", "price": "40dh" }
       ],
       "KUCHARI": [
         { "name": "Kuchari Oreo Nutella", "price": "25dh" },
-        { "name": "Kuchari Frais Nutella", "price": "25dh" },
         { "name": "Kuchari Lotus", "price": "25dh" },
-        { "name": "Kuchari Lotus Pistache", "price": "27dh" },
-        { "name": "Kuchari Bueno Pistache", "price": "30dh" },
+        { "name": "Kuchari Lotus Pistache", "price": "25dh" },
+        { "name": "Kuchari Bueno Pistache", "price": "27dh" },
         { "name": "Kuchari Pistache", "price": "30dh" },
         { "name": "Kuchari Mangue", "price": "30dh" },
-        { "name": "Kuchari Mangue Pistache", "price": "35dh" },
-        { "name": "Kuchari Frais Banane Mangue", "price": "40dh" }
+        { "name": "Kuchari Pistache Lotus", "price": "30dh" },
+        { "name": "Kuchari Mangue Pistache", "price": "35dh" }
       ],
       "CHEESECAKE": [
-        { "name": "Flan Vanille", "price": "15dh" },
-        { "name": "San Sebastian Cheesecake", "price": "30dh" }
+        { "name": "San Sebastian Cheesecake (sauce au choix)", "price": "35dh" }
       ],
-      "BOX MINI PANKEK": [
+      "TASSE DE CHOCOLAT": [
+        { "name": "Strawberry Cup", "price": "20dh" },
+        { "name": "Mangue Crispy", "price": "25dh" }
+      ],
+      "BOX MINI PANCAKES": [
         { "name": "Box Banane Nutella", "price": "25dh" },
-        { "name": "Box Banane Frais Nutella", "price": "27dh" },
-        { "name": "Box Frais Nutella", "price": "30dh" },
+        { "name": "Box Banane Fraise Nutella", "price": "27dh" },
+        { "name": "Box Fraise Nutella", "price": "30dh" },
         { "name": "Box Mangue Nutella", "price": "30dh" },
-        { "name": "Box Pistache Frais Nutella", "price": "35dh" },
+        { "name": "Box Pistache Fraise Nutella", "price": "35dh" },
         { "name": "Box Pistache Mangue Nutella", "price": "35dh" }
       ],
       "JUS": [
@@ -590,26 +792,26 @@
         { "name": "Jus d'Avocat", "price": "20dh" },
         { "name": "Jus de Mangue", "price": "20dh" },
         { "name": "Jus de Kiwi", "price": "20dh" },
-        { "name": "Jus Panache", "price": "20dh" },
-        { "name": "Jus Panache Fruits Secs", "price": "25dh" },
+        { "name": "Jus Panaché", "price": "20dh" },
+        { "name": "Jus Panaché Fruits Secs", "price": "25dh" },
         { "name": "Jus Avocat Fruits Secs", "price": "25dh" },
         { "name": "Jus Ananas", "price": "27dh" }
       ],
       "COCKTAILS": [
         { "name": "Virgin Mojito", "price": "22dh" },
-        { "name": "Pinacolada Mojito", "price": "22dh" },
+        { "name": "Piña Colada Mojito", "price": "22dh" },
         { "name": "Mojito Framboise", "price": "24dh" },
         { "name": "Mojito Blue Curaçao", "price": "24dh" },
         { "name": "Burberry Mojito", "price": "24dh" },
-        { "name": "Mojito Energie", "price": "30dh" },
+        { "name": "Mojito Énergie", "price": "30dh" },
         { "name": "Sunset", "price": "25dh" },
         { "name": "Peace of Heart", "price": "28dh" },
         { "name": "Burberry Crush", "price": "25dh" },
         { "name": "Love Ego", "price": "28dh" },
-        { "name": "Divile Margarita", "price": "25dh" },
-        { "name": "Soda Blue Limon Pink", "price": "26dh" }
+        { "name": "Divine Margarita", "price": "25dh" },
+        { "name": "Soda Blue Lemon Pink", "price": "26dh" }
       ],
-      "COFFEE": [
+      "CAFÉS": [
         { "name": "Espresso", "price": "12dh" },
         { "name": "Latte", "price": "14dh" },
         { "name": "Café au Lait", "price": "14dh" },
@@ -617,19 +819,19 @@
         { "name": "Café Caramel", "price": "15dh" },
         { "name": "Chocolat Chaud", "price": "15dh" },
         { "name": "Cappuccino", "price": "17dh" },
-        { "name": "Ice Coffee", "price": "20dh" },
+        { "name": "Iced Coffee", "price": "20dh" },
         { "name": "Mint Coffee Latte", "price": "25dh" },
         { "name": "Orange Coffee Spritz", "price": "28dh" },
         { "name": "Blue Spanish Latte", "price": "28dh" },
         { "name": "Lotus Latte", "price": "25dh" },
-        { "name": "Redbull Espresso", "price": "30dh" },
-        { "name": "Ice Coffee Matcha", "price": "35dh" }
+        { "name": "Red Bull Espresso", "price": "30dh" },
+        { "name": "Iced Coffee Matcha", "price": "35dh" }
       ],
-      "MILKSHAKE": [
+      "MILKSHAKES": [
         { "name": "Milkshake Vanille", "price": "25dh" },
         { "name": "Milkshake Chocolat", "price": "28dh" },
         { "name": "Milkshake Framboise", "price": "30dh" },
-        { "name": "Milkshake Blue Citron", "price": "28dh" },
+        { "name": "Milkshake Blue Lemon", "price": "28dh" },
         { "name": "Milkshake Kinder", "price": "28dh" },
         { "name": "Milkshake Oreo", "price": "30dh" },
         { "name": "Milkshake Pistache", "price": "30dh" }
